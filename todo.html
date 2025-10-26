@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mesmerizing To-Do • Pastel Motion</title>
+  <meta name="description" content="A minimal, elegant To-Do app with a live moving pastel background and dark contrasting UI." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-overlay"></div>
+
+  <div class="app">
+    <div class="card" role="application" aria-label="Mesmerizing To Do">
+      <div class="main">
+        <header>
+          <div>
+            <h1>Mesmerizing To-Do</h1>
+            <div class="subtitle">Focus mode, drag-to-reorder, and smooth pastel motion</div>
+          </div>
+          <div class="pill">✨ <span id="countRemaining">0</span> left</div>
+        </header>
+
+        <form id="addForm" class="add-form" onsubmit="return false;">
+          <input id="newTask" class="add-input" placeholder="Add a new task and press Enter" aria-label="Add a task">
+          <button id="addBtn" class="btn" title="Add">Add</button>
+        </form>
+
+        <div id="list" class="list" role="list" aria-label="Tasks list"></div>
+
+        <footer>
+          <div class="muted"><span id="totalCount">0</span> tasks</div>
+          <div class="muted">Tip: Drag tasks to reorder • Double-click title to edit</div>
+        </footer>
+      </div>
+
+      <aside class="side">
+        <div>
+          <div style="font-weight:700">Filters</div>
+          <div class="filters" style="margin-top:8px">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:700">Theme</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn ghost" id="softTheme">Pastel</button>
+            <button class="btn ghost" id="vividTheme">Vivid</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:700">Actions</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="clearCompleted" class="filter-btn">Clear completed</button>
+            <button id="exportJSON" class="filter-btn">Export</button>
+          </div>
+        </div>
+
+        <div style="padding-top:6px">
+          <div style="font-weight:700">About</div>
+          <div class="muted" style="font-size:13px;margin-top:6px">
+            A minimal, responsive to-do with persistent storage, keyboard support, drag reorder, and animated background.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
